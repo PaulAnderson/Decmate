@@ -1,5 +1,6 @@
 # Decmate
 Tools and information for the old Decmate computers (1980s vintage)
+By Paul Anderson December 2026
 
 ## About the disk tools
 All are experimental. Use at your own risk. I am uploading them to this repostory as I work on them and use them to examine some old floppy disks for curiousity.

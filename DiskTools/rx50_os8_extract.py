@@ -224,7 +224,7 @@ def parse_ccb(words: list[int], total_blocks: int) -> dict | None:
         return None
     start_cif = words[1]
     # Standard CIF n is octal 62n2 (0xC82 | (field << 3))
-    if (start_cif & 0xFC7) != 0xC82:
+    if (start_cif & 0xFC6) != 0xC82:
         return None
     start_field = (start_cif >> 3) & 0x07
     start_addr = words[2]

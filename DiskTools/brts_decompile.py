@@ -216,8 +216,8 @@ def parse_ccb(words: list[int]) -> dict | None:
     num_segs = (-words[0]) & 0x0FFF
     if not (1 <= num_segs <= 62):
         return None
-    if (words[1] & 0xFC7) != 0xC82:
-        return None
+    if (words[1] & 0xFC6) != 0xC82:
+        return None    
     segments = []
     blk = 1
     for k in range(num_segs):
@@ -1013,9 +1013,10 @@ def process_file(path: Path, out_dir: Path | None, include_pcode: bool, force_sc
     words = bytes_to_words12(raw)
     ccb = parse_ccb(words)
     if ccb is None:
-        print(f"[SKIP] {path.name}: not a valid OS/8 .SV image")
+        hdr = " ".join(f"{w:04o}" for w in words[:4])
+        print(f"[SKIP] {path.name}: not a valid OS/8 .SV image (hdr={hdr})")
         return
-
+    
     mem = load_sv_memory(words, ccb)
     cb = find_brts_control_block(mem)
     if cb is None:
