@@ -11,17 +11,27 @@ If you already have a 400k disk image you can skip this step.
 
 Tested on: A disk in my collection labelled "DECMate II Games" and read in using GreaseWeazle and a Teac FD-55GFR drive in December 2026
 
+This seems to work well.
+
 ### rx50_os8_extract
 Extracts the files from the rx50 disk image, assuming it is in OS8 format (directory on track 1 sector 3)
 
 Tested on:
 * The converted DECMate II Games disk
 * "Intro to Comms" disk 0 downloaded from  https://archive.org/details/decmate-ii-intro-to-comm
+* "System Test Diskette" from https://archive.org/details/decmate-ii-system-test-diskette
+
+It seems to work but I have no way of verifying the contents of the extracted files apart from seeing plausible human-readable text in each file.
 
 ### brts_decompile
 Take an extracted file, and decompile/detokenise the basic into text based on token definitions in brts.pa
 This is very experimental.I dont know if it is the right approach.
 brts is the assembly version of the compiled brts.sv which is included on the decmate 2 games disk.
+
+Tested on:
+* The converted DECMate II Games disk
+
+It mostly doesnt work yet. Nearly all files fail to parse.
 
 ## Using the tools
 From a command line, run each tool in turn:
